@@ -448,7 +448,7 @@ viewof answers_packages_1 = quizInput({
 ::: {.callout-note icon="false"}
 ## 🎲 Question 3
 
-**We want to get the mean value of "age". Try to run the following code. It will throw an error message. Post in [this GitHub forum](https://github.com/media-methods/programming-with-r/discussions/3) to ask for help. Think about making your problem reproducible!**
+**We want to get the mean value of "age". Try to run the following code. It will throw an error message. Post in [this GitHub forum](https://github.com/media-methods/programming-with-r/discussions/2) to ask for help. Think about making your problem reproducible!**
 
 ```{r, question3, eval = FALSE, echo = TRUE}
 age <- c(1, 4, 7, 8, NA, 0, 3, 6)

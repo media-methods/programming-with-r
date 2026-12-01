@@ -412,11 +412,16 @@ You still have questions? The following tutorials & papers can help you with tha
 
 Use the `WoJ` data. Find out how many variables describe journalistic trust!
 
+<details class="code-fold">
+<summary>Show solution</summary>
+
 ```{r, task-1, eval = TRUE, echo = TRUE}
 data_woj |>
   select(contains("trust")) |>
   ncol()
 ```
+
+</details>
 
 ### Task 2 (Medium🔥🔥)
 
@@ -427,6 +432,10 @@ Use the `WoJ` data. Reduce the data set to journalists who...
 -   have high trust in the government (values 4 or 5)
 
 *How many journalists fulfill these criteria?*
+
+<details class="code-fold">
+<summary>Show solution</summary>
+
 ```{r, task-2, eval = TRUE, echo = TRUE}
 data_woj |>
   filter(country == "Austria") |>
@@ -434,6 +443,8 @@ data_woj |>
   filter(trust_government >= 4) |>
   nrow()
 ```
+
+</details>
 
 ### Task 3 (Hard🔥🔥🔥)
 
@@ -446,6 +457,9 @@ Use the `WoJ` data
 *What is the mean amount of years, according to the variable `work_experience`, journalists in `woj_transformed` have worked?*
 
 *From which country is the journalist with the most years of work experience?*
+
+<details class="code-fold">
+<summary>Show solution</summary>
 
 ```{r, task-3, eval = TRUE, echo = TRUE}
 woj_transformed <- data_woj |>
@@ -465,4 +479,7 @@ woj_transformed |>
   slice(1) |>
   select(country, work_experience)
 ```
+
+</details>
+
 ::::::

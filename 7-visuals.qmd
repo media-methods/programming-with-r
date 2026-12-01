@@ -588,14 +588,17 @@ data_woj |>
   ))
 ```
 
-```{r task-1-solution, eval=FALSE, echo=FALSE, message=FALSE}
+<details class="code-fold">
+<summary>Show solution</summary>
+
+```{r task-1-solution, eval=TRUE, echo=TRUE, message=FALSE}
 data_woj |>
   # remove missing values
   filter(!is.na(work_experience)) |>
   
-  #change the color here: remove color in aes, add it as "black" to geom_density
+  #change the color here: remove fill from aes(), add fill = "black" to geom_density()
   ggplot(aes(x = work_experience)) +
-  geom_density(color = "black", alpha = 0.6) +
+  geom_density(fill = "black", alpha = 0.6) +
   facet_wrap(~country) +
   labs(
     
@@ -608,6 +611,8 @@ data_woj |>
   #change the theme
   theme_bw()
 ```
+
+</details>
 
 ### Task 2 (Medium🔥🔥)
 
@@ -634,7 +639,12 @@ data_woj |>
   ))
 ```
 
-```{r task-2-solution, eval=FALSE, echo=FALSE, message=FALSE}
+<details class="code-fold">
+<summary>Show solution</summary>
+
+This code creates the plot shown above:
+
+```{r task-2-solution, eval=FALSE, echo=TRUE, message=FALSE}
 data_woj |>
   ggplot(aes(x = country, fill = country)) +
   geom_bar() +
@@ -654,6 +664,8 @@ data_woj |>
     "Switzerland" = "#66a61e"
   ))
 ```
+
+</details>
 
 ### Task 3 (Hard🔥🔥🔥)
 
@@ -696,7 +708,12 @@ data_woj |>
   ))
 ```
 
-```{r task-3-solution, eval=FALSE, echo=FALSE, message=FALSE}
+<details class="code-fold">
+<summary>Show solution</summary>
+
+This code creates the plot shown above:
+
+```{r task-3-solution, eval=FALSE, echo=TRUE, message=FALSE}
 data_woj |>
   
   # select ethics variables
@@ -735,3 +752,5 @@ data_woj |>
     "ethics_4" = "#e7298a"
   ))
 ```
+
+</details>

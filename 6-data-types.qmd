@@ -319,6 +319,9 @@ Use the `WoJ` data. Save it as `data_woj`. Check the data type of the following 
 - `country`
 - `employment`
 
+<details class="code-fold">
+<summary>Show solution</summary>
+
 ```{r, task-1, eval = TRUE, echo = TRUE}
 data_woj  |>
   select(country, employment) |>
@@ -330,6 +333,8 @@ data_woj |>
   summarise(across(c("country", "employment"), class))
 ```
 
+</details>
+
 ### Task 2 (Medium🔥🔥)
 
 Using `data_woj`...
@@ -337,6 +342,9 @@ Using `data_woj`...
 - Count how many missing values exist in `work_experience`.
 - Replace all values coded as more than 15 in `work_experience` with NA.
 - Save the modified dataset as `data_woj_clean`.
+
+<details class="code-fold">
+<summary>Show solution</summary>
 
 ```{r, task-2a, eval = TRUE, echo = TRUE}
 # How many missing values?
@@ -346,15 +354,17 @@ data_woj |>
 
 ```{r, task-2b, eval = TRUE, echo = TRUE}
 # Replace values above 15 with NA
-data_woj_cleaned <- data_woj |>
+data_woj_clean <- data_woj |>
   mutate(work_experience = replace(work_experience,
                                    work_experience > 15,
                                    NA)) 
 
 # Check result
-data_woj_cleaned |>
+data_woj_clean |>
   select(work_experience)
 ```
+
+</details>
 
 ### Task 3 (Hard🔥🔥🔥)
 
@@ -364,6 +374,9 @@ This tasks contains several commands you do not yet know! Use `data_woj` (not th
 - For all numeric variables, calculate the mean and the number of missing values.
 - Save the result as `country_summary`.
 - For the country with the highest mean in `trust_parliament`, plot the average trust score!
+
+<details class="code-fold">
+<summary>Show solution</summary>
 
 ```{r, task-3, eval = FALSE, echo = TRUE}
 country_summary <- data_woj |>
@@ -382,4 +395,7 @@ country_summary |>
   ggplot(aes(x = country, y = trust_parliament_mean)) +
   geom_col()
 ```
+
+</details>
+
 ::::::
